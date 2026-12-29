@@ -1,0 +1,11 @@
+[=] Checking for known tags...
+[32m[+][0m  UID: DE AD BE EF
+[32m[+][0m ATQA: 00 04
+[32m[+][0m  SAK: 08 [2]
+[32m[+][0m Possible types:
+[32m[+][0m    MIFARE Classic 1K
+[=] proprietary non iso14443-4 card found, RATS not supported
+[32m[+][0m Magic capabilities : Gen 1a
+[32m[+][0m Prng detection: weak
+[?] Hint: try `hf mf` commands
+[32m[+][0m Valid ISO 14443-A tag found

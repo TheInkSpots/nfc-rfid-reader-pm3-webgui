@@ -1,0 +1,9 @@
+[=] Recorded activity (trace len = 142 bytes)
+ Start |        End | Src | Data (! denotes parity error)     | CRC | Annotation
+-------+------------+-----+-----------------------------------+-----+---------------------------
+     0 |        992 | Rdr | 26                                |     | REQA
+  2224 |       4592 | Tag | 04  00                            |     | ATQA
+  7040 |       9504 | Rdr | 93  20                            |     | ANTICOLL
+ 10736 |      16624 | Tag | DE  AD  BE  EF  2B                |     | UID + BCC
+ 19072 |      29552 | Rdr | 93  70  DE  AD  BE  EF  2B  A1  3C| ok  | SELECT_UID
+ 30784 |      34336 | Tag | 08  B6  DD                        | ok  | SAK (MIFARE Classic 1K)

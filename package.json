@@ -1,0 +1,20 @@
+{
+  "name": "rfid-nfc-card-reader-gui",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -n bridge,web -c cyan,magenta \"pnpm --filter @pm3/bridge dev\" \"pnpm --filter @pm3/web dev\"",
+    "dev:bridge": "pnpm --filter @pm3/bridge dev",
+    "dev:web": "pnpm --filter @pm3/web dev",
+    "build": "pnpm --filter @pm3/shared build && pnpm --filter @pm3/bridge build && pnpm --filter @pm3/web build",
+    "typecheck": "pnpm --filter @pm3/shared build && pnpm -r typecheck",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.8.2",
+    "vitest": "^3.1.1"
+  }
+}

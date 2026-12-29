@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.vite/
+*.log
+.DS_Store
+data/dumps/*
+!data/dumps/.gitkeep
+data/keys/*
+!data/keys/.gitkeep
+data/history.json

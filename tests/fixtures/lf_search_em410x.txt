@@ -1,0 +1,6 @@
+[=] NOTE: some demods output possible binary
+[32m[+][0m EM 410x ID 0F0368568B
+[32m[+][0m EM410x ( RF/64 )
+[32m[+][0m Modulation: Manchester RF/64
+[?] Hint: try `lf em 410x` commands
+[32m[+][0m Valid EM410x ID found!

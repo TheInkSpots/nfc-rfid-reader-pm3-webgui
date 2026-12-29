@@ -1,0 +1,12 @@
+[=] Checking for known tags...
+[32m[+][0m  UID: 04 52 8A 92 4B 61 80
+[32m[+][0m ATQA: 03 44
+[32m[+][0m  SAK: 20 [1]
+[32m[+][0m  ATS: 06 75 77 81 02 80
+[32m[+][0m Possible types:
+[32m[+][0m    MIFARE DESFire EV2 4K
+[32m[+][0m Free memory: 3840 bytes
+[32m[+][0m AID: 0x001122
+[32m[+][0m AID: 0xF51101
+[?] Hint: try `hf mfdes` commands
+[32m[+][0m Valid ISO 14443-A tag found

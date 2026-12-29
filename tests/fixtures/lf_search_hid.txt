@@ -1,0 +1,5 @@
+[=] Checking for known LF tags...
+[32m[+][0m [H10301] HID H10301 26-bit                FC: 118  CN: 42051  parity ( ok )
+[32m[+][0m Raw: 000000000000002004EC9486
+[32m[+][0m Modulation: FSK2a RF/50
+[32m[+][0m Valid HID Prox ID found!

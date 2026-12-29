@@ -1,0 +1,14 @@
+ [ Proxmark3 RFID instrument ]
+
+ [ CLIENT ]
+  client: RRG/Iceman/master/v4.23346 2026-09-18 00:22:18
+  compiled with Clang/LLVM OS:OSX ARCH:aarch64
+
+ [ PROXMARK3 ]
+  uC: AT91SAM7S512 Rev B
+  Nonvolatile Program Memory Size: 512K bytes
+  Platform: PM3GENERIC (Proxmark3 Easy)
+
+ [ ARM ]
+  bootrom: RRG/Iceman/master/v4.23346 2026-09-18 00:22:18
+       os: RRG/Iceman/master/v4.23346 2026-09-18 00:22:18

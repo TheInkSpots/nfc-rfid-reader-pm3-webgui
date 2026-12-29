@@ -1,0 +1,7 @@
+[=] Measuring antenna characteristics, please wait...
+[32m[+][0m LF antenna: 28.45 V @ 125.00 kHz
+[32m[+][0m LF antenna: 14.90 V @ 134.88 kHz
+[32m[+][0m LF optimal: 28.45 V @ 125.00 kHz
+[32m[+][0m LF antenna is OK
+[32m[+][0m HF antenna: 26.18 V @ 13.56 MHz
+[32m[+][0m HF antenna is OK

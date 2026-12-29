@@ -1,0 +1,6 @@
+[=] Checking for known tags...
+[32m[+][0m Valid ISO 18092 / FeliCa tag found
+[32m[+][0m         IDm: 01 10 04 12 34 56 78 9A
+[32m[+][0m         PMm: 03 01 4B 02 4F 49 93 FF
+[32m[+][0m System Code: 00 03 (Suica)
+[?] Hint: try `hf felica` commands
