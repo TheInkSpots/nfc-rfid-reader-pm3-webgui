@@ -1,4 +1,5 @@
 # Proxmark3 Iceman Workbench (macOS Local Bridge + Web UI)
+<img width="1283" height="776" alt="image" src="https://github.com/user-attachments/assets/10120d54-7a59-41c6-8eb6-f6e5b41b4283" />
 
 A full-featured macOS web dashboard and local WebSocket bridge for the **Proxmark3 Easy** running **RRG / Iceman** firmware. Instead of reimplementing low-level USB CDC binary framing, the Node.js bridge wraps the native Iceman `proxmark3` (`pm3`) CLI in a persistent flushed session with single-flight serial locking, ANSI stripping, Zod-validated JSON parsing, and real-time streaming to the browser.
 
