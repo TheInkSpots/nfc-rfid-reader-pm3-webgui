@@ -166,7 +166,7 @@ export const HardwarePanel: React.FC<{ bridge: UseBridgeResult }> = ({ bridge })
         </section>
       </div>
 
-      {/* macOS Port Discovery & Firmware Flasher */}
+      {/* Serial Port Discovery & Firmware Flasher */}
       <section className="rounded-xl border border-slate-800 bg-slate-900/70 p-4 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
@@ -186,7 +186,7 @@ export const HardwarePanel: React.FC<{ bridge: UseBridgeResult }> = ({ bridge })
 
         <div className="grid gap-3 md:grid-cols-2 text-xs">
           <div className="rounded-lg border border-slate-800 bg-slate-950/80 p-3 space-y-1.5">
-            <div className="font-semibold text-slate-200">Local Homebrew Firmware Bundle</div>
+            <div className="font-semibold text-slate-200">Local Firmware Bundle</div>
             <div className="font-mono text-[11px] text-slate-400">
               Dir: {fw?.firmwareDir ?? 'Not found'}
             </div>
@@ -215,7 +215,10 @@ export const HardwarePanel: React.FC<{ bridge: UseBridgeResult }> = ({ bridge })
                 Flashing is automatically blocked while <strong>PM3RDV4</strong> is installed so your{' '}
                 <strong>Proxmark3 Easy</strong> cannot be soft-bricked. Reinstall first:
                 <code className="mt-1 block rounded bg-slate-900 p-1.5 font-mono text-[10px] text-cyan-300">
-                  brew uninstall proxmark3 &amp;&amp; brew install --build-from-source proxmark3 --with-generic
+                  macOS: brew uninstall proxmark3 &amp;&amp; brew install --build-from-source proxmark3 --with-generic
+                </code>
+                <code className="mt-1 block rounded bg-slate-900 p-1.5 font-mono text-[10px] text-cyan-300">
+                  Windows/Source: make PLATFORM=PM3GENERIC LED_ORDER=PM3EASY
                 </code>
               </div>
             )}
@@ -228,7 +231,7 @@ export const HardwarePanel: React.FC<{ bridge: UseBridgeResult }> = ({ bridge })
               onChange={(e) => setFlashPort(e.target.value)}
               className="w-full rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 font-mono text-xs text-slate-200"
             >
-              <option value="">Select Proxmark3 /dev/cu.usbmodem* port...</option>
+              <option value="">Select Proxmark3 port (/dev/cu.usbmodem* or COM*)...</option>
               {ports.map((p) => (
                 <option key={p.path} value={p.path}>
                   {p.isProxmark3 ? '★ PM3: ' : '⚠ Non-PM3: '}

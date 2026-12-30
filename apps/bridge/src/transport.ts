@@ -3,7 +3,7 @@ import crypto from 'node:crypto';
 import path from 'node:path';
 import { stripAnsi } from '@pm3/shared';
 import { SerialMutex } from './mutex.js';
-import { inspectInstalledFirmware, resolveProxmarkBinary } from './serial.js';
+import { buildBinaryEnv, inspectInstalledFirmware, resolveProxmarkBinary } from './serial.js';
 
 export interface RunOptions {
   timeoutMs?: number;
@@ -70,7 +70,7 @@ export class PersistentPM3Transport implements PM3Transport {
 
   public async connect(port?: string): Promise<void> {
     if (!port) {
-      throw new Error('Serial port is required (e.g. /dev/cu.usbmodemiceman1)');
+      throw new Error('Serial port is required (e.g. /dev/cu.usbmodemiceman1 on macOS or COM3 on Windows)');
     }
     await this.disconnect();
 
@@ -79,11 +79,9 @@ export class PersistentPM3Transport implements PM3Transport {
 
     const child = spawn(bin, ['-p', port, '-f'], {
       cwd: this.cwd,
-      env: {
-        ...process.env,
-        TERM: 'xterm-256color',
-      },
+      env: buildBinaryEnv(bin),
       stdio: ['pipe', 'pipe', 'pipe'],
+      windowsHide: true,
     });
 
     this.proc = child;
@@ -127,8 +125,12 @@ export class PersistentPM3Transport implements PM3Transport {
             finish(true);
             return;
           }
-          if (/ERROR:\s*cannot open|Resource busy|invalid serial port/i.test(clean)) {
-            finish(false, new Error(clean.trim().split('\n').slice(-3).join(' | ')));
+          if (
+            /ERROR:\s*(?:cannot open|cannot communicate)|Resource busy|invalid serial port|Capabilities structure version/i.test(
+              clean
+            )
+          ) {
+            finish(false, new Error(clean.trim().split('\n').slice(-4).join(' | ')));
             return;
           }
           return;
@@ -227,7 +229,7 @@ export class PersistentPM3Transport implements PM3Transport {
       return { command: trimmed, rawOutput: '', cleanOutput: '', durationMs: 0 };
     }
     if (!this.isConnected() || !this.proc) {
-      throw new Error('Proxmark3 is not connected. Connect a /dev/cu.usbmodem* port or enable Demo/Mock mode.');
+      throw new Error('Proxmark3 is not connected. Connect a serial port (/dev/cu.usbmodem* or COM*) or enable Demo/Mock mode.');
     }
 
     const timeoutMs = opts.timeoutMs ?? inferDefaultTimeout(trimmed);
@@ -285,9 +287,12 @@ export class PersistentPM3Transport implements PM3Transport {
   private sendInterruptSignal(): void {
     if (!this.proc || this.proc.killed) return;
     try {
-      // Many Iceman loops (hf tune, sniff) break on Enter or SIGINT
+      // Many Iceman loops (hf tune, sniff) break on Enter; on POSIX also send SIGINT
+      // (on Windows child.kill('SIGINT') terminates the entire process).
       this.proc.stdin.write('\n');
-      this.proc.kill('SIGINT');
+      if (process.platform !== 'win32') {
+        this.proc.kill('SIGINT');
+      }
     } catch {
       // ignore
     }
@@ -336,7 +341,10 @@ export class PersistentPM3Transport implements PM3Transport {
 
       try {
         child.stdin.write('quit\n');
-        child.kill('SIGTERM');
+        // On Windows, SIGTERM invokes TerminateProcess immediately before `quit` runs.
+        if (process.platform !== 'win32') {
+          child.kill('SIGTERM');
+        }
       } catch {
         clearTimeout(forceKill);
         resolve();
@@ -371,7 +379,7 @@ export async function runFirmwareFlash(opts: {
       ok: false,
       rawOutput: '',
       error:
-        'BLOCKED FOR SAFETY: Installed firmware is PM3RDV4, NOT PM3GENERIC. Flashing RDV4 firmware onto a Proxmark3 Easy will prevent it from booting. Reinstall with `brew uninstall proxmark3 && brew install --build-from-source proxmark3 --with-generic`, or pass force=true only if you actually own an RDV4.',
+        'BLOCKED FOR SAFETY: Installed firmware is PM3RDV4, NOT PM3GENERIC. Flashing RDV4 firmware onto a Proxmark3 Easy will prevent it from booting. Rebuild with PLATFORM=PM3GENERIC (or on macOS: `brew uninstall proxmark3 && brew install --build-from-source proxmark3 --with-generic`), or pass force=true only if you actually own an RDV4.',
     };
   }
 
@@ -392,7 +400,11 @@ export async function runFirmwareFlash(opts: {
   opts.onChunk(`\r\n[flash] Running: ${bin} ${args.join(' ')}\r\n`, 'system');
 
   return new Promise((resolve) => {
-    const child = spawn(bin, args, { stdio: ['ignore', 'pipe', 'pipe'] });
+    const child = spawn(bin, args, {
+      env: buildBinaryEnv(bin),
+      stdio: ['ignore', 'pipe', 'pipe'],
+      windowsHide: true,
+    });
     let raw = '';
 
     child.stdout.setEncoding('utf8');

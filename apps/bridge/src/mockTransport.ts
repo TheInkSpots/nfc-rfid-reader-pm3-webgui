@@ -380,7 +380,7 @@ export class MockPM3Transport implements PM3Transport {
     }
 
     if (lower === 'data plot') {
-      return `[+] Native Qt plot window launched (simulated — in hardware mode opens macOS Qt window)`;
+      return `[+] Native Qt plot window launched (simulated — in hardware mode opens the native Qt window when built with Qt)`;
     }
 
     return `[+] Executed \`${cmd}\` in Mock/Demo mode (OK)`;

@@ -8,3 +8,5 @@ data/dumps/*
 data/keys/*
 !data/keys/.gitkeep
 data/history.json
+proxmark3/
+.proxmark3/

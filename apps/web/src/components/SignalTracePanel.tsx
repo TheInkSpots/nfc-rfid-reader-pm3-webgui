@@ -122,7 +122,7 @@ export const SignalTracePanel: React.FC<{ bridge: UseBridgeResult }> = ({ bridge
               type="button"
               disabled={!connected || busy}
               onClick={() => void bridge.runCommand('data plot')}
-              title="Open native macOS Qt data plot window"
+              title="Open native Qt data plot window"
               className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs text-slate-300 hover:border-cyan-500/40 hover:text-white disabled:opacity-40"
             >
               <ExternalLink className="h-3.5 w-3.5" />

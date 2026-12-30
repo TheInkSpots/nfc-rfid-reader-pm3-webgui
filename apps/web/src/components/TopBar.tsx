@@ -118,7 +118,7 @@ export const TopBar: React.FC<{ bridge: UseBridgeResult }> = ({ bridge }) => {
                 onChange={(e) => setSelectedPort(e.target.value)}
                 className="h-8 max-w-[260px] rounded-lg border border-slate-700 bg-slate-950 px-2.5 text-xs text-slate-200 focus:border-cyan-500 focus:outline-none"
               >
-                {ports.length === 0 && <option value="">No /dev/cu.usbmodem* detected</option>}
+                {ports.length === 0 && <option value="">No serial port detected</option>}
                 {ports.map((p) => (
                   <option key={p.path} value={p.path}>
                     {p.isProxmark3 ? '★ PM3: ' : '⚠ Other: '}

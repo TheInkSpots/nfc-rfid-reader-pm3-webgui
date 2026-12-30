@@ -1,7 +1,7 @@
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { CommandCatalogEntry, parseMarkdownCommandCatalog } from '@pm3/shared';
-import { resolveProxmarkBinary } from './serial.js';
+import { buildBinaryEnv, resolveProxmarkBinary } from './serial.js';
 
 const execFileAsync = promisify(execFile);
 
@@ -64,6 +64,8 @@ export async function loadCommandCatalog(): Promise<CommandCatalogEntry[]> {
     const { stdout } = await execFileAsync(bin, ['-m'], {
       maxBuffer: 16 * 1024 * 1024,
       timeout: 8000,
+      env: buildBinaryEnv(bin),
+      windowsHide: true,
     });
     const parsed = parseMarkdownCommandCatalog(stdout);
     if (parsed.length > 50) {

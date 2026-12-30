@@ -252,7 +252,7 @@ async function handleClientMessage(ws: WebSocket, raw: string): Promise<void> {
             const pm3Port = ports.find((p) => p.isProxmark3);
             if (!pm3Port) {
               throw new Error(
-                'No Proxmark3 USB device detected on /dev/cu.usbmodem*. Check the side micro-USB port, use a data cable, or switch to Demo/Mock mode.'
+                'No Proxmark3 USB device detected (/dev/cu.usbmodem* on macOS or COM* on Windows). Check the side micro-USB port, use a data cable, or switch to Demo/Mock mode.'
               );
             }
             targetPort = pm3Port.path;
@@ -323,7 +323,7 @@ async function handleClientMessage(ws: WebSocket, raw: string): Promise<void> {
       if (!targetPort) {
         sendTo(ws, {
           type: 'error',
-          message: 'Select a real Proxmark3 /dev/cu.usbmodem* port before flashing.',
+          message: 'Select a real Proxmark3 port (/dev/cu.usbmodem* or COM*) before flashing.',
         });
         return;
       }
@@ -498,6 +498,10 @@ wss.on('connection', async (ws) => {
   });
 
   ws.on('close', () => {
+    clients.delete(ws);
+  });
+
+  ws.on('error', () => {
     clients.delete(ws);
   });
 });

@@ -14,6 +14,7 @@ import {
 } from '@pm3/shared';
 import { MockPM3Transport } from '../apps/bridge/src/mockTransport.js';
 import { SerialMutex } from '../apps/bridge/src/mutex.js';
+import { buildBinaryEnv, parseWindowsPnPPorts } from '../apps/bridge/src/serial.js';
 
 const FIXTURES_DIR = path.resolve(__dirname, 'fixtures');
 const readFixture = (name: string) => fs.readFileSync(path.join(FIXTURES_DIR, name), 'utf8');
@@ -179,5 +180,49 @@ describe('SerialMutex & MockPM3Transport', () => {
 
     await transport.disconnect();
     expect(transport.isConnected()).toBe(false);
+  });
+});
+
+describe('Windows serial port parsing & binary env', () => {
+  it('parses single and array Win32_PnPEntity JSON payloads and detects Proxmark3 VID/PID', () => {
+    const single = JSON.stringify({
+      Name: 'USB Serial Device (COM3)',
+      DeviceID: 'USB\\VID_9AC4&PID_4B8F\\ICEMAN',
+      Manufacturer: 'Microsoft',
+    });
+    expect(parseWindowsPnPPorts(single)).toEqual([
+      {
+        path: 'COM3',
+        vendorName: 'Microsoft',
+        productName: 'USB Serial Device',
+        serialNumber: 'ICEMAN',
+        vendorId: '0x9ac4',
+        productId: '0x4b8f',
+        isProxmark3: true,
+      },
+    ]);
+
+    const multi = JSON.stringify([
+      {
+        Name: 'Communications Port (COM1)',
+        DeviceID: 'ACPI\\PNP0501\\0',
+        Manufacturer: '(Standard port types)',
+      },
+      {
+        Name: 'Proxmark3 (COM7)',
+        DeviceID: 'USB\\VID_2D2D&PID_504D\\123456',
+        Manufacturer: 'Proxmark',
+      },
+    ]);
+    const ports = parseWindowsPnPPorts(multi);
+    expect(ports).toHaveLength(2);
+    expect(ports[0].isProxmark3).toBe(false);
+    expect(ports[1]).toMatchObject({ path: 'COM7', vendorId: '0x2d2d', isProxmark3: true });
+  });
+
+  it('prepends the binary directory to PATH so sibling DLLs resolve', () => {
+    const env = buildBinaryEnv('C:\\pm3\\bin\\proxmark3.exe', { PATH: 'C:\\Windows\\System32' });
+    expect(env.PATH?.startsWith('C:\\pm3\\bin')).toBe(true);
+    expect(env.TERM).toBe('xterm-256color');
   });
 });
